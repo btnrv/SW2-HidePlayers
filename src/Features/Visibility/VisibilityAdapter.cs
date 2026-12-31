@@ -73,31 +73,9 @@ public sealed partial class HidePlayers : IVisibilityEngine
         CloseMenus();
     }
 
-    private void RecalculateVisibility()
-    {
-        Core.Profiler.StartRecording("HidePlayers.Visibility");
-        try
-        {
-            _visibility.Recalculate();
-        }
-        finally
-        {
-            Core.Profiler.StopRecording("HidePlayers.Visibility");
-        }
-    }
+    private void RecalculateVisibility() => _visibility.Recalculate();
 
-    private void CheckVisibilitySnapshot()
-    {
-        Core.Profiler.StartRecording("HidePlayers.Snapshot");
-        try
-        {
-            _visibility.CheckSnapshot();
-        }
-        finally
-        {
-            Core.Profiler.StopRecording("HidePlayers.Snapshot");
-        }
-    }
+    private void CheckVisibilitySnapshot() => _visibility.CheckSnapshot();
 
     float IVisibilityEngine.Now => Core.Engine.GlobalVars.CurrentTime;
 
